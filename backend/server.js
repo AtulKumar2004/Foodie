@@ -1,3 +1,4 @@
+
 import express from "express";
 import cors from "cors";
 import { connectDB } from "./config/db.js";
@@ -9,15 +10,33 @@ import paymentRoute from "./routes/paymentRoute.js";
 import restaurantRoutes from "./routes/restaurantRoutes.js";
 import authRoutes from './routes/authRoute.js';
 
+import express from 'express'
+import cors from 'cors'
+import { connectDB } from './config/db.js';
+import foodRouter from './routes/foodRoute.js';
+import dotenv from "dotenv";
+import cookieParser from "cookie-parser";
+import authRouter from "./routes/authRoute.js"
+
+
 import userRoutes from './routes/userRoute.js';
+
 
 import cookieParser from 'cookie-parser';
 
 
 import "dotenv/config";
+
+dotenv.config();
+
+
 // app config
 const app = express();
 const port = 4000;
+
+
+app.use(cookieParser());
+
 
 // middleware
 app.use(express.json());
@@ -30,10 +49,12 @@ app.use(cors({
 }));
 
 
+
 // db connection
 await connectDB();
 
 // api endpoints
+
 app.use("/api/food", foodRouter);
 app.use("/api/cart", cartRoutes);
 app.use("/api/order", orderRoutes);
@@ -51,3 +72,16 @@ app.get("/", (req, res) => {
 app.listen(port, () => {
   console.log(`server started on port ${port}`);
 });
+
+app.use("/api/auth",authRouter);
+app.use("/api/food",foodRouter);
+
+app.get('/',(req,res)=>{
+    res.send("api working");
+});
+
+app.listen(port, async()=>{
+    console.log(`server started on port ${port}`);
+    await connectDB();
+});
+
