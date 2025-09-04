@@ -1,12 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
-import './LoginPopup.css';
-import { assets } from '../../assets/frontend_assets/assets';
+import './LoginPage.css';
 import toast, { Toaster } from 'react-hot-toast';
 import { useNavigate } from 'react-router-dom';
 import apiRequest from "../../lib/apiRequest";
 
-
-const LoginPopup = ({ setShowLogin }) => {
+const LoginPage = () => {
   const [currState, setCurrState] = useState("Sign Up");
   const [forgotFlow, setForgotFlow] = useState(false);
   const [stage, setStage] = useState(1);
@@ -15,7 +13,7 @@ const LoginPopup = ({ setShowLogin }) => {
   const [timer, setTimer] = useState(60);
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const navigate=useNavigate();
+  const navigate = useNavigate();
 
   const [password, setPassword] = useState('');
   const [passwordStrength, setPasswordStrength] = useState({
@@ -26,32 +24,10 @@ const LoginPopup = ({ setShowLogin }) => {
     special: false,
   });
 
+
+
   const [showPasswordChecker, setShowPasswordChecker] = useState(false);
-
-  const popupRef = useRef();
   const otpRefs = useRef([]);
-
-  useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (popupRef.current && !popupRef.current.contains(event.target)) {
-        setShowLogin(false);
-      }
-    };
-
-    const handleEscapeKey = (event) => {
-      if (event.key === 'Escape') {
-        setShowLogin(false);
-      }
-    };
-
-    document.addEventListener('mousedown', handleClickOutside);
-    document.addEventListener('keydown', handleEscapeKey);
-
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-      document.removeEventListener('keydown', handleEscapeKey);
-    };
-  }, [setShowLogin]);
 
   useEffect(() => {
     let interval;
@@ -114,13 +90,14 @@ const LoginPopup = ({ setShowLogin }) => {
   const handleResetPassword = (e) => {
     e.preventDefault();
     if (newPassword !== confirmPassword) return toast.error("Passwords do not match");
-      toast.success("Password reset successfully!");
-      setForgotFlow(false);
-      setStage(1);
-      setOtp(Array(6).fill(""));
-      setCurrState("Login");
-    };
-    const handleSubmit = async (e) => {
+    toast.success("Password reset successfully!");
+    setForgotFlow(false);
+    setStage(1);
+    setOtp(Array(6).fill(""));
+    setCurrState("Login");
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     const formData = new FormData(e.target);
@@ -129,22 +106,21 @@ const LoginPopup = ({ setShowLogin }) => {
     const password = formData.get("password");
 
     if (!email || !password || (currState === "Sign Up" && !name)) {
-        return toast.error("Please fill all fields");
-      }
+      return toast.error("Please fill all fields");
+    }
 
     const endpoint =
       currState === "Sign Up" ? "/api/auth/register" : "/api/auth/login";
 
     try {
-        const { data } = await apiRequest.post(endpoint, { name, email, password });
+      const { data } = await apiRequest.post(endpoint, { name, email, password });
 
       toast.success(`${currState} successful!`);
 
-      // Store user info locally (no token)
+      // Store user info locally
       localStorage.setItem("user", JSON.stringify(data.user));
 
-      setShowLogin(false);
-      window.location.reload();
+      navigate("/"); // redirect home after login
     } catch (err) {
       const message =
         err.response?.data?.message || `${currState} failed. Please try again.`;
@@ -153,18 +129,21 @@ const LoginPopup = ({ setShowLogin }) => {
     }
   };
 
-
-
   return (
-    <div className='LoginPopup'>
+    <div className='login-page'>
       <Toaster />
-      <form ref={popupRef} className="login-popup-container" onSubmit={handleSubmit}>
-        <div className="login-popup-title">
-          <h2>{forgotFlow ? "Reset Password" : currState}</h2>
-          <img onClick={() => setShowLogin(false)} src={assets.cross_icon} alt="close" />
-        </div>
+      <form className="login-container" onSubmit={handleSubmit}>
+        {/* ✖ Close Button */}
+        <button
+          type="button"
+          className="close-btn"
+          onClick={() => navigate("/")}
+        >
+          ✖
+        </button>
+        <h2>{forgotFlow ? "Reset Password" : currState}</h2>
 
-        <div className="login-popup-inputs">
+        <div className="login-inputs">
           {!forgotFlow && currState !== "Login" && (
             <input type="text" name="name" placeholder="Your Name" required />
           )}
@@ -172,6 +151,7 @@ const LoginPopup = ({ setShowLogin }) => {
           {!forgotFlow && (
             <>
               <input type="email" name="email" placeholder="Your Email" required />
+
               {currState === "Sign Up" && (
                 <input
                   type="password"
@@ -183,6 +163,7 @@ const LoginPopup = ({ setShowLogin }) => {
                   required
                 />
               )}
+
               {currState === "Sign Up" && showPasswordChecker && (
                 <div className="password-checker-box">
                   <div className="password-strength-checker">
@@ -206,7 +187,7 @@ const LoginPopup = ({ setShowLogin }) => {
               )}
 
               {currState === "Sign Up" && (
-                <div className="login-popup-condition">
+                <div className="login-condition">
                   <input type="checkbox" required />
                   <p>By continuing, I agree to the terms of use & privacy policy.</p>
                 </div>
@@ -220,7 +201,9 @@ const LoginPopup = ({ setShowLogin }) => {
                   required
                 />
               )}
+
               <button type="submit">{currState === 'Sign Up' ? "Create Account" : "Login"}</button>
+
               {currState === "Login" && (
                 <p className="forgot-password-link" onClick={() => {
                   setForgotFlow(true);
@@ -307,4 +290,5 @@ const LoginPopup = ({ setShowLogin }) => {
   );
 };
 
-export default LoginPopup;
+export default LoginPage;
+

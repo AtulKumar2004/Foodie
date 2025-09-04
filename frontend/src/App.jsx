@@ -6,7 +6,7 @@ import Cart from "./pages/Cart/Cart";
 import PlaceOrder from "./pages/PlaceOrder/PlaceOrder";
 import Footer from "./components/Footer/Footer";
 import AppDownload from "./components/AppDownlad/AppDownload";
-import LoginPopup from "./components/LoginPopup/LoginPopup";
+import LoginPage from "./components/LoginPopup/LoginPage";
 import ThemeContextProvider from "./components/context/ThemeContext";
 import FoodDetail from "./components/FoodDetail/FoodDetail";
 import CartSummaryBar from "./components/CartSummaryBar/CartSummaryBar";
@@ -33,7 +33,7 @@ const App = () => {
   const [showLogin, setShowLogin] = useState(false);
   const [loading, setLoading] = useState(true);
   const [isLoggedIn, setIsLoggedIn] = useState(() => {
-    return !!localStorage.getItem("authToken"); 
+    return !!localStorage.getItem("authToken");
   });
 
   useEffect(() => {
@@ -47,19 +47,18 @@ const App = () => {
 
   return (
     <ThemeContextProvider>
-      <StoreContextProvider> {/* ✅ Wrap the app with StoreContextProvider */}
-        <Toaster position="top-right" reverseOrder={false} />
-        {showLogin && <LoginPopup setShowLogin={setShowLogin} />}
+      <Toaster position="top-right" reverseOrder={false} />
 
-        <div className="app">
-          <Navbar setShowLogin={setShowLogin} />
-          <ScrollToTop />
-          <ScrollToBottom/>
+      <div className="app">
+        <Navbar setShowLogin={setShowLogin} />
+        <ScrollToTop />
+        <ScrollToBottom />
 
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/cart" element={<Cart />} />
-             <Route
+        <Routes>
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/" element={<Home />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route
             path="/order"
             element={
               isLoggedIn ? (
@@ -83,28 +82,27 @@ const App = () => {
                 </div>
               )
             }
-        />
-            <Route path="/food/:id" element={<FoodDetail />} />
-            <Route path="/wishlist" element={<Wishlist />} />
-            <Route path="/wishlist/:userId" element={<SharedWishlist />} />
-            <Route path="/contact" element={<ContactPage />} />
-            <Route path="/restaurants" element={<Restaurants />} />
-            <Route path="/aboutpage" element={<AboutPage />} />
-            <Route path="/referral" element={<ReferralProgram />} />
-            <Route path="/restaurant/:id" element={<RestaurantDetail />} />
-               <Route path="/aboutus" element={<AboutUs/>} />
-            <Route path="*" element={<NotFound />} />
-            <Route path="/faq" element={<FAQ/>}/>
-          </Routes>
+          />
+          <Route path="/food/:id" element={<FoodDetail />} />
+          <Route path="/wishlist" element={<Wishlist />} />
+          <Route path="/wishlist/:userId" element={<SharedWishlist />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/restaurants" element={<Restaurants />} />
+          <Route path="/aboutpage" element={<AboutPage />} />
+          <Route path="/referral" element={<ReferralProgram />} />
+          <Route path="/restaurant/:id" element={<RestaurantDetail />} />
+          <Route path="/aboutus" element={<AboutUs />} />
+          <Route path="*" element={<NotFound />} />
+          <Route path="/faq" element={<FAQ />} />
+        </Routes>
 
-          <ScrollToTopButton /> {/* floating button */}
-          <CartSummaryBar />
-          <AppDownload />
-          <Footer />
-          <Chatbot /> {/* AI Food Assistant */}
-        </div>
-      </StoreContextProvider>
-    </ThemeContextProvider>
+        <ScrollToTopButton /> {/* floating button */}
+        <CartSummaryBar />
+        <AppDownload />
+        <Footer />
+        <Chatbot /> {/* AI Food Assistant */}
+      </div>
+    </ThemeContextProvider >
   );
 };
 

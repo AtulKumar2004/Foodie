@@ -1,0 +1,106 @@
+/* Background for full page */
+.login-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(to bottom right, #FFD580, #FF8C42);
+}
+
+/* Main container */
+.login-container {
+  width: max(25vw, 350px);
+  color: #808080;
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 30px;
+  border-radius: 12px;
+  font-size: 14px;
+  box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.2);
+  animation: FadeIn 1.3s;
+}
+
+/* Title */
+.login-title {
+  text-align: center;
+  color: black;
+  margin-bottom: 10px;
+}
+
+.login-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.login-inputs input {
+  border: 1px solid #ddd;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 15px;
+  transition: border 0.3s, box-shadow 0.3s;
+}
+
+.login-inputs input:focus {
+  border-color: tomato;
+  box-shadow: 0px 0px 8px rgba(255, 99, 71, 0.5);
+  outline: none;
+}
+
+/* Buttons */
+.login-container button {
+  background: linear-gradient(to right, #FF6A3D, #FF8C42);
+  border: none;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-container button:hover {
+  transform: scale(1.05);
+  box-shadow: 0px 6px 15px rgba(255, 99, 71, 0.5);
+}
+
+/* Links */
+.forgot-password-link {
+  font-weight: 500;
+  text-align: right;
+  font-size: 14px;
+  color: tomato;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.LoginPage p {
+  text-align: center;
+  font-size: 14px;
+}
+
+.LoginPage p span {
+  color: tomato;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* OTP Styling */
+.otp-container {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.otp-container input {
+  width: 45px;
+  height: 50px;
+  text-align: center;
+  font-size: 18px;
+  border: 1px solid #c9c9c9;
+  border-radius: 6px;
+}
