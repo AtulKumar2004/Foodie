@@ -36,15 +36,27 @@ Order fresh, tasty meals with just a few taps.
                 </div>
             </div>
             <div className='footer-content-center'>
-                <h2 className='text'>COMPANY</h2>
-                <ul>
+  <h2 className='text'>COMPANY</h2>
+  <ul>
+    <li>
+      <IoHome className='icon' />
+      <Link to="/"><span>Home</span></Link>
+    </li>
+    <li>
+      <SlSpeech className='icon' />
+      <Link to="/about"><span>About Us</span></Link>
+    </li>
+    <li>
+      <CiDeliveryTruck className='icon' />
+      <Link to="/delivery"><span>Delivery</span></Link>
+    </li>
+    <li>
+      <MdPrivacyTip className='icon' />
+      <Link to="/privacy"><span>Privacy Policy</span></Link>
+    </li>
+  </ul>
+</div>
 
-                    <li><IoHome className='icon' /><Link to="/"><span>Home</span></Link></li>
-                    <li><SlSpeech className='icon'  /><span>About Us</span></li>
-                    <li><CiDeliveryTruck className='icon' /><span>Delivery</span></li>
-                    <li><MdPrivacyTip className='icon' /><span>Privacy Policy</span></li>
-                </ul>
-            </div>
             <div className='footer-content-right'>
                 <h2 className='text'>Get In Touch</h2>
                 <ul>
