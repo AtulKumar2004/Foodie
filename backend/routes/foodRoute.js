@@ -1,5 +1,5 @@
 import express from "express"
-import { addFood } from "../controllers/foodController.js"
+import { addFood, getFoodByRestaurant , removeFood} from "../controllers/foodController.js"
 import multer from "multer"
 import { protectRoute } from "../middleware/auth.middleware.js";
 
@@ -18,6 +18,12 @@ const storage = multer.diskStorage({
 
 const upload = multer({storage:storage})
 
+footer
+foodRouter.post("/add", upload.single('image'), addFood);
+foodRouter.post("/remove", removeFood)
+foodRouter.get("/restaurant/:restaurantId", getFoodByRestaurant);
+
 foodRouter.post("/add", protectRoute,upload.single('image'), addFood);
 
+ main
 export default foodRouter;

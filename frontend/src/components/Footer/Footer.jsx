@@ -1,38 +1,74 @@
 import React from 'react'
 import './Footer.css'
 import { assets } from '../../assets/frontend_assets/assets'
+import { IoHome, IoLogoGithub } from "react-icons/io5";
+import { SlSpeech } from "react-icons/sl";
+import { CiDeliveryTruck } from "react-icons/ci";
+import { MdPrivacyTip } from "react-icons/md";
+import { MdAddCall } from "react-icons/md";
+import { IoIosMail } from "react-icons/io";
+import { Link } from "react-router-dom";
+
+
 const Footer = () => {
   return (
     <div className='footer' id='footer'> 
         <div className="footer-content">
             <div className="footer-content-left">
-                <img src={assets.logo} alt="" />
-                <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Maxime, sapiente. Libero esse aperiam voluptatum placeat culpa iure vero? Odio itaque accusantium amet animi possimus adipisci id saepe corporis inventore consequatur.</p>
+                <img src={assets.foodie_icon} alt="" />
+                <p>Enjoy delicious food from your favorite restaurants.
+Fast delivery, easy to use, and always satisfying.
+
+No more waiting in lines or cooking at home.
+Order fresh, tasty meals with just a few taps.
+
+</p>
                 <div className="footer-social-icons">
-                    <img src={assets.facebook_icon} alt="" />
-                    <img src={assets.twitter_icon} alt="" />
-                    <img src={assets.linkedin_icon} alt="" />
+                    <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"> 
+                        <img src={assets.facebook_icon} alt="Facebook" />
+                        </a>
+                    <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer">
+                        <img src={assets.twitter_icon} alt="Twitter" /></a>
+                    <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
+                        <img src={assets.linkedin_icon} alt="LinkedIn" /></a>
+                    <a  href="https://github.com/Abhishek2634/Foodie" target="_blank" >
+                        <img src="/github(20).png" alt="Github" /></a>     
                 </div>
             </div>
             <div className='footer-content-center'>
-                <h2>COMPANY</h2>
-                <ul>
-                    <li>Home</li>
-                    <li>About Us</li>
-                    <li>Delivery</li>
-                    <li>Privacy Policy</li>
-                </ul>
-            </div>
+  <h2 className='text'>COMPANY</h2>
+  <ul>
+    <li>
+      <IoHome className='icon' />
+      <Link to="/"><span>Home</span></Link>
+    </li>
+    <li>
+      <SlSpeech className='icon' />
+      <Link to="/about"><span>About Us</span></Link>
+    </li>
+    <li>
+      <CiDeliveryTruck className='icon' />
+      <Link to="/delivery"><span>Delivery</span></Link>
+    </li>
+    <li>
+      <MdPrivacyTip className='icon' />
+      <Link to="/privacy"><span>Privacy Policy</span></Link>
+    </li>
+  </ul>
+</div>
+
             <div className='footer-content-right'>
-                <h2>Get In Touch</h2>
+                <h2 className='text'>Get In Touch</h2>
                 <ul>
-                    <li>+1-214-723-889</li>
-                    <li>Contact@foodie.com</li>
+                    <li><MdAddCall className='icon' /><span>+1-214-723-889</span></li>
+                    <li><IoIosMail className='icon' /><span>Contact@foodie.com</span></li>
                 </ul>
             </div>
         </div>
         <hr />
-        <p className="footer-copyright">Copyright 2024 &nbsp;  &copy; &nbsp; foodie.com - All Right Reserved</p>
+        <p className="footer-copyright">
+          Copyright {new Date().getFullYear()} &nbsp; &copy; &nbsp; foodie.com - All Right Reserved
+        </p>
     </div>
   )
 }
